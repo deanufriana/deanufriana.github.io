@@ -2,9 +2,6 @@ import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
-// https://astro.build/config
-import vue from "@astrojs/vue";
-
 import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
@@ -29,7 +26,6 @@ export default defineConfig({
         },
       },
     }),
-    vue(),
     partytown({
       // Adds dataLayer.push as a forwarding-event.
       config: {

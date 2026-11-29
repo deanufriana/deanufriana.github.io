@@ -1,13 +1,12 @@
 import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import eslintPluginAstro from "eslint-plugin-astro";
-import eslintPluginVue from "eslint-plugin-vue";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-export default tseslint.config(
+export default defineConfig(
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  ...eslintPluginVue.configs["flat/recommended"],
   ...eslintPluginAstro.configs["flat/recommended"],
   {
     languageOptions: {
@@ -15,25 +14,6 @@ export default tseslint.config(
         ...globals.browser,
         ...globals.node,
       },
-    },
-  },
-  {
-    files: ["**/*.vue"],
-    languageOptions: {
-      parserOptions: {
-        parser: tseslint.parser,
-      },
-    },
-    rules: {
-      "vue/multi-word-component-names": "off",
-      "vue/max-attributes-per-line": [
-        "warn",
-        {
-          singleline: { max: 1 },
-          multiline: { max: 1 },
-        },
-      ],
-      "vue/html-indent": ["warn", 2],
     },
   },
   {

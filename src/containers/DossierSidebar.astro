@@ -1,0 +1,620 @@
+---
+import MediumIcon from "@/components/icons/MediumIcon.astro";
+import UpworkIcon from "@/components/icons/UpworkIcon.astro";
+import contacts from "@/data/contacts.json";
+import { useTranslations, type ui } from "@/i18n/ui";
+import type { Basics } from "@/schemas/resume";
+
+interface Props {
+  lang?: keyof typeof ui;
+  basics: Basics;
+  targetLangUrl: string;
+}
+
+const { lang = "en", basics, targetLangUrl } = Astro.props;
+const t = useTranslations(lang);
+
+const navLinks = [
+  { id: "overview", href: "#overview", label: t("nav.overview") },
+  { id: "experience", href: "#experience", label: t("nav.experience") },
+  { id: "projects", href: "#projects", label: t("nav.projects") },
+];
+
+const upworkProfile = basics.profiles.find((p) => p.network.toLowerCase() === "upwork");
+
+const contactLabels: Record<string, string> = {
+  gmail: "Email",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  medium: "Medium",
+  upwork: "Upwork",
+};
+
+const firstName = basics.name.split(" ")[0];
+const givenNames = basics.name.split(" ").slice(0, 2).join(" ");
+const familyNames = basics.name.split(" ").slice(2).join(" ");
+const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
+---
+
+<!-- Mobile Compact Top Bar -->
+<header class="glass-nav fixed top-0 right-0 left-0 z-50 lg:hidden print:hidden">
+  <div class="flex h-14 items-center justify-between px-6 sm:px-10">
+    <a
+      href="#overview"
+      class="text-foreground text-base font-bold"
+    >
+      {firstName}
+      <span class="text-brand">.</span>
+    </a>
+    <div class="flex items-center gap-1.5">
+      <a
+        href={targetLangUrl}
+        data-lang-switch
+        class="border-border bg-background/80 relative inline-flex h-8 items-center rounded-full border p-0.5 text-[11px] font-bold tracking-wide transition-colors"
+        title={langTitle}
+        aria-label={langTitle}
+      >
+        <span
+          class:list={[
+            "relative z-10 rounded-full px-2 py-0.5 transition-colors duration-200",
+            lang === "en"
+              ? "lang-pill-active-mobile bg-brand text-white shadow-xs"
+              : "text-muted-foreground hover:text-foreground",
+          ]}
+        >
+          EN
+        </span>
+        <span
+          class:list={[
+            "relative z-10 rounded-full px-2 py-0.5 transition-colors duration-200",
+            lang === "id"
+              ? "lang-pill-active-mobile bg-brand text-white shadow-xs"
+              : "text-muted-foreground hover:text-foreground",
+          ]}
+        >
+          ID
+        </span>
+      </a>
+      <button
+        type="button"
+        data-theme-toggle
+        class="hover:bg-accent inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md p-2 transition-colors"
+        title="Switch to Light Mode"
+        aria-label="Switch to Light Mode"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="text-brand hidden dark:block"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+          ></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="block dark:hidden"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Tinted Fixed Left Dossier Sidebar (Desktop) / Intro Header (Mobile) -->
+<aside class="bg-sidebar border-border dossier-divider relative flex flex-col justify-between gap-10 border-b px-6 pt-24 pb-12 sm:px-10 lg:sticky lg:top-0 lg:h-dvh lg:w-[40%] lg:shrink-0 lg:border-b-0 lg:px-12 lg:py-16 xl:w-[38%] xl:px-16">
+  <div class="flex flex-col gap-8">
+    <!-- Desktop Utility Row -->
+    <div class="animate-editorial-in hidden items-center justify-between lg:flex print:hidden">
+      <a
+        href="#overview"
+        class="text-foreground text-base font-bold transition-opacity hover:opacity-80"
+      >
+        {firstName}
+        <span class="text-brand">.</span>
+      </a>
+      <div class="flex items-center gap-1.5">
+        <a
+          href={targetLangUrl}
+          data-lang-switch
+          class="border-border bg-background/70 hover:border-foreground/20 relative inline-flex h-7 items-center rounded-full border p-0.5 text-[11px] font-bold tracking-wide transition-colors"
+          title={langTitle}
+          aria-label={langTitle}
+        >
+          <span
+            class:list={[
+              "relative z-10 rounded-full px-2 py-0.5 transition-colors duration-200",
+              lang === "en"
+                ? "lang-pill-active bg-brand text-white shadow-xs"
+                : "text-muted-foreground hover:text-foreground",
+            ]}
+          >
+            EN
+          </span>
+          <span
+            class:list={[
+              "relative z-10 rounded-full px-2 py-0.5 transition-colors duration-200",
+              lang === "id"
+                ? "lang-pill-active bg-brand text-white shadow-xs"
+                : "text-muted-foreground hover:text-foreground",
+            ]}
+          >
+            ID
+          </span>
+        </a>
+        <button
+          type="button"
+          data-theme-toggle
+          class="hover:bg-accent inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-md p-2 transition-colors"
+          title="Switch to Light Mode"
+          aria-label="Switch to Light Mode"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="text-brand hidden dark:block"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+            ></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="block dark:hidden"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Identity Block + Nav (Morphs smoothly on language switch) -->
+    <div class="lang-morph-sidebar flex flex-col gap-8">
+      <div class="flex flex-col gap-4">
+        <h1 class="animate-lcp-in text-4xl leading-[1.06] font-bold tracking-tight sm:text-5xl">
+          {givenNames}
+          <span class="font-serif font-normal italic">{familyNames}</span>
+        </h1>
+
+        <p class="animate-editorial-in enter-delay-2 text-muted-foreground text-sm font-medium">
+          {basics.label} · {basics.location?.city}
+          <span
+            data-jakarta-time
+            class="text-muted-foreground text-xs tabular-nums opacity-0 transition-opacity duration-300 select-none ml-1"
+            aria-hidden="true"
+          >
+            (00:00 WIB)
+          </span>
+        </p>
+
+        <p class="animate-lcp-in text-muted-foreground max-w-md text-sm leading-relaxed sm:text-base">
+          {basics.summary}
+        </p>
+      </div>
+
+      <!-- Simple Section Nav -->
+      <nav
+        aria-label="Section navigation"
+        class="animate-editorial-in enter-delay-4 hidden items-center gap-6 lg:flex print:hidden"
+      >
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-nav-section={link.id}
+            class:list={[
+              "text-sm transition-colors",
+              link.id === "overview"
+                ? "text-brand font-semibold"
+                : "text-muted-foreground hover:text-foreground font-medium",
+            ]}
+            aria-current={link.id === "overview" ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <div class="animate-editorial-in enter-delay-5 flex flex-wrap items-center justify-between gap-4">
+    <!-- Social Icons -->
+    <div class="flex items-center gap-1.5">
+      {contacts.map((contact) => {
+        const label = contactLabels[contact.icon] || contact.icon;
+        return (
+          <a
+            href={contact.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={label}
+            aria-label={`Visit my ${label} profile`}
+            class="border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/25 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border transition-colors lg:min-h-9 lg:min-w-9"
+          >
+            {contact.icon === "gmail" && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect
+                  width="20"
+                  height="16"
+                  x="2"
+                  y="4"
+                  rx="2"
+                />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            )}
+            {contact.icon === "github" && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+            )}
+            {contact.icon === "medium" && <MediumIcon size={16} />}
+            {contact.icon === "linkedin" && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect
+                  width="4"
+                  height="12"
+                  x="2"
+                  y="9"
+                />
+                <circle
+                  cx="4"
+                  cy="4"
+                  r="2"
+                />
+              </svg>
+            )}
+            {contact.icon === "upwork" && <UpworkIcon size={16} />}
+            {!["gmail", "github", "medium", "linkedin", "upwork"].includes(contact.icon) && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+            )}
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Secondary Text Links -->
+    <div class="flex items-center gap-3 text-xs font-medium">
+      {upworkProfile && (
+        <a
+          href={upworkProfile.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
+        >
+          {t("hero.upwork")}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          </svg>
+        </a>
+      )}
+      <a
+        href="https://registry.jsonresume.org/deanufriana"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
+      >
+        {t("hero.downloadCv")}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line
+            x1="12"
+            x2="12"
+            y1="15"
+            y2="3"
+          ></line>
+        </svg>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  let cleanupSidebar: (() => void) | null = null;
+
+  function initDossierSidebar() {
+    cleanupSidebar?.();
+
+    const themeButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]"),
+    );
+    const langLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]"),
+    );
+    const jakartaTimeEl = document.querySelector<HTMLElement>("[data-jakarta-time]");
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]"));
+
+    const syncThemeButtons = () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      const label = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+      themeButtons.forEach((btn) => {
+        btn.title = label;
+        btn.setAttribute("aria-label", label);
+      });
+    };
+
+    const commitThemeToggle = () => {
+      const nextIsDark = !document.documentElement.classList.contains("dark");
+      document.documentElement.classList.toggle("dark", nextIsDark);
+      localStorage.setItem("theme", nextIsDark ? "dark" : "light");
+      syncThemeButtons();
+    };
+
+    const handleThemeClick = (event: MouseEvent) => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startViewTransition = (
+        document as Document & {
+          startViewTransition?: (cb: () => void) => {
+            ready: Promise<void>;
+            finished: Promise<void>;
+          };
+        }
+      ).startViewTransition;
+
+      if (prefersReducedMotion || !startViewTransition) {
+        commitThemeToggle();
+        return;
+      }
+
+      const target = event.currentTarget as HTMLElement | null;
+      const rect = target?.getBoundingClientRect();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+
+      document.documentElement.classList.add("theme-transition");
+      const transition = startViewTransition.call(document, () => {
+        commitThemeToggle();
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`],
+            },
+            {
+              duration: 850,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        })
+        .catch(() => {});
+
+      transition.finished
+        .finally(() => {
+          document.documentElement.classList.remove("theme-transition");
+        })
+        .catch(() => {});
+    };
+
+    const handleLangSwitch = () => {
+      document.documentElement.classList.add("lang-transition");
+    };
+
+    const updateJakartaTime = () => {
+      if (!jakartaTimeEl) return;
+      const time = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(new Date());
+      jakartaTimeEl.textContent = `(${time} WIB)`;
+      jakartaTimeEl.classList.remove("opacity-0", "select-none");
+      jakartaTimeEl.classList.add("opacity-100");
+      jakartaTimeEl.removeAttribute("aria-hidden");
+    };
+
+    const activeClasses = ["text-brand", "font-semibold"];
+    const inactiveClasses = ["text-muted-foreground", "hover:text-foreground", "font-medium"];
+
+    const setActiveSection = (sectionId: string) => {
+      navLinks.forEach((link) => {
+        const isActive = link.dataset.navSection === sectionId;
+        if (isActive) {
+          link.classList.remove(...inactiveClasses);
+          link.classList.add(...activeClasses);
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.classList.remove(...activeClasses);
+          link.classList.add(...inactiveClasses);
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const isAtBottom = () => {
+      const { scrollHeight, clientHeight } = document.documentElement;
+      return window.scrollY + clientHeight >= scrollHeight - 100;
+    };
+
+    const handleScroll = () => {
+      if (isAtBottom()) {
+        setActiveSection("projects");
+      }
+    };
+
+    const sections = ["overview", "experience", "projects"] as const;
+    const observers: IntersectionObserver[] = [];
+
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting && !isAtBottom()) {
+            setActiveSection(id);
+          }
+        },
+        {
+          threshold: 0.2,
+          rootMargin: "-15% 0px -45% 0px",
+        },
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    syncThemeButtons();
+    updateJakartaTime();
+    const clockInterval = setInterval(updateJakartaTime, 30000);
+
+    themeButtons.forEach((btn) => btn.addEventListener("click", handleThemeClick));
+    langLinks.forEach((link) => link.addEventListener("click", handleLangSwitch));
+    document.addEventListener("astro:after-swap", syncThemeButtons);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    cleanupSidebar = () => {
+      clearInterval(clockInterval);
+      observers.forEach((observer) => observer.disconnect());
+      themeButtons.forEach((btn) => btn.removeEventListener("click", handleThemeClick));
+      langLinks.forEach((link) => link.removeEventListener("click", handleLangSwitch));
+      document.removeEventListener("astro:after-swap", syncThemeButtons);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }
+
+  document.addEventListener("astro:page-load", initDossierSidebar);
+  document.addEventListener("astro:before-swap", () => {
+    cleanupSidebar?.();
+    cleanupSidebar = null;
+  });
+</script>

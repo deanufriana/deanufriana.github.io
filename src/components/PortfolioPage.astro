@@ -1,5 +1,5 @@
 ---
-import DossierSidebar from "@/containers/DossierSidebar.vue";
+import DossierSidebar from "@/containers/DossierSidebar.astro";
 import Experience from "@/containers/Experience.astro";
 import Footer from "@/containers/Footer.astro";
 import OverviewPanel from "@/containers/OverviewPanel.astro";
@@ -27,9 +27,7 @@ const resume = entry.data;
 const isId = lang === "id";
 const title = `${resume.basics.name} | ${resume.basics.label}`;
 const description = resume.basics.summary ?? "";
-const canonicalUrl = isId
-  ? "https://deanufriana.github.io/id/"
-  : "https://deanufriana.github.io/";
+const canonicalUrl = isId ? "https://deanufriana.github.io/id/" : "https://deanufriana.github.io/";
 const targetLangUrl = getRelativeLocaleUrl(isId ? "en" : "id");
 const yearsOfExperience = calculateYearsOfExperience(resume.work);
 const githubData = await fetchGitHubPortfolioData("deanufriana");
@@ -47,7 +45,6 @@ const githubData = await fetchGitHubPortfolioData("deanufriana");
       lang={lang}
       basics={resume.basics}
       targetLangUrl={targetLangUrl}
-      client:load
     />
     <main
       id="main-content"
