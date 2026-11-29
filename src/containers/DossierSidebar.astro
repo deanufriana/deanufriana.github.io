@@ -1,5 +1,13 @@
 ---
+import DownloadIcon from "@/components/icons/DownloadIcon.astro";
+import ExternalLinkIcon from "@/components/icons/ExternalLinkIcon.astro";
+import GitHubIcon from "@/components/icons/GitHubIcon.astro";
+import GlobeIcon from "@/components/icons/GlobeIcon.astro";
+import LinkedInIcon from "@/components/icons/LinkedInIcon.astro";
+import MailIcon from "@/components/icons/MailIcon.astro";
 import MediumIcon from "@/components/icons/MediumIcon.astro";
+import MoonIcon from "@/components/icons/MoonIcon.astro";
+import SunIcon from "@/components/icons/SunIcon.astro";
 import UpworkIcon from "@/components/icons/UpworkIcon.astro";
 import contacts from "@/data/contacts.json";
 import { useTranslations, type ui } from "@/i18n/ui";
@@ -82,48 +90,14 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
         title="Switch to Light Mode"
         aria-label="Switch to Light Mode"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+        <SunIcon
+          size={18}
           class="text-brand hidden dark:block"
-        >
-          <circle
-            cx="12"
-            cy="12"
-            r="4"
-          ></circle>
-          <path d="M12 2v2"></path>
-          <path d="M12 20v2"></path>
-          <path d="m4.93 4.93 1.41 1.41"></path>
-          <path d="m17.66 17.66 1.41 1.41"></path>
-          <path d="M2 12h2"></path>
-          <path d="M20 12h2"></path>
-          <path d="m6.34 17.66-1.41 1.41"></path>
-          <path d="m19.07 4.93-1.41 1.41"></path>
-        </svg>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+        />
+        <MoonIcon
+          size={18}
           class="block dark:hidden"
-        >
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
+        />
       </button>
     </div>
   </div>
@@ -177,48 +151,14 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
           title="Switch to Light Mode"
           aria-label="Switch to Light Mode"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+          <SunIcon
+            size={16}
             class="text-brand hidden dark:block"
-          >
-            <circle
-              cx="12"
-              cy="12"
-              r="4"
-            ></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+          />
+          <MoonIcon
+            size={16}
             class="block dark:hidden"
-          >
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
+          />
         </button>
       </div>
     </div>
@@ -284,96 +224,13 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
             aria-label={`Visit my ${label} profile`}
             class="border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/25 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border transition-colors lg:min-h-9 lg:min-w-9"
           >
-            {contact.icon === "gmail" && (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect
-                  width="20"
-                  height="16"
-                  x="2"
-                  y="4"
-                  rx="2"
-                />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            )}
-            {contact.icon === "github" && (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-            )}
+            {contact.icon === "gmail" && <MailIcon size={16} />}
+            {contact.icon === "github" && <GitHubIcon size={16} />}
             {contact.icon === "medium" && <MediumIcon size={16} />}
-            {contact.icon === "linkedin" && (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect
-                  width="4"
-                  height="12"
-                  x="2"
-                  y="9"
-                />
-                <circle
-                  cx="4"
-                  cy="4"
-                  r="2"
-                />
-              </svg>
-            )}
+            {contact.icon === "linkedin" && <LinkedInIcon size={16} />}
             {contact.icon === "upwork" && <UpworkIcon size={16} />}
             {!["gmail", "github", "medium", "linkedin", "upwork"].includes(contact.icon) && (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                />
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                <path d="M2 12h20" />
-              </svg>
+              <GlobeIcon size={16} />
             )}
           </a>
         );
@@ -390,22 +247,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
           class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
         >
           {t("hero.upwork")}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 3h6v6" />
-            <path d="M10 14 21 3" />
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          </svg>
+          <ExternalLinkIcon size={12} />
         </a>
       )}
       <a
@@ -415,27 +257,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
         class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
       >
         {t("hero.downloadCv")}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line
-            x1="12"
-            x2="12"
-            y1="15"
-            y2="3"
-          ></line>
-        </svg>
+        <DownloadIcon size={12} />
       </a>
     </div>
   </div>
