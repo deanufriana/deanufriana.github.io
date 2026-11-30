@@ -220,6 +220,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
             href={contact.url}
             target="_blank"
             rel="noopener noreferrer"
+            data-social-link={contact.icon}
             title={label}
             aria-label={`Visit my ${label} profile`}
             class="border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/25 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border transition-colors lg:min-h-9 lg:min-w-9"
@@ -254,6 +255,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
         href="https://registry.jsonresume.org/deanufriana"
         target="_blank"
         rel="noopener noreferrer"
+        data-resume-download
         class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
       >
         {t("hero.downloadCv")}
@@ -292,6 +294,9 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
       document.documentElement.classList.toggle("dark", nextIsDark);
       localStorage.setItem("theme", nextIsDark ? "dark" : "light");
       syncThemeButtons();
+      const win = window as Window & { dataLayer?: unknown[] };
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push(["event", "theme_toggle", { theme: nextIsDark ? "dark" : "light" }]);
     };
 
     const handleThemeClick = (event: MouseEvent) => {

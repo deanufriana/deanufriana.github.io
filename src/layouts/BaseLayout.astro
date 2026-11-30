@@ -41,9 +41,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html
-  lang={lang}
->
+<html lang={lang}>
   <head>
     <ClientRouter />
     <meta charset="UTF-8" />
@@ -98,27 +96,25 @@ const jsonLd = {
       rel="canonical"
       href={canonical}
     />
-    {
-      showHreflang && (
-        <>
-          <link
-            rel="alternate"
-            hreflang="en"
-            href={`${siteUrl}/`}
-          />
-          <link
-            rel="alternate"
-            hreflang="id"
-            href={`${siteUrl}/id/`}
-          />
-          <link
-            rel="alternate"
-            hreflang="x-default"
-            href={`${siteUrl}/`}
-          />
-        </>
-      )
-    }
+    {showHreflang && (
+      <>
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={`${siteUrl}/`}
+        />
+        <link
+          rel="alternate"
+          hreflang="id"
+          href={`${siteUrl}/id/`}
+        />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={`${siteUrl}/`}
+        />
+      </>
+    )}
 
     <!-- Open Graph -->
     <meta
@@ -296,7 +292,12 @@ const jsonLd = {
           { passive: true },
         );
 
-        // --- Global Click Tracking ---
+        const pushEvent = (eventName, params) => {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(["event", eventName, params]);
+        };
+
+        // --- Global Click & Portfolio Event Tracking ---
         document.addEventListener("click", (e) => {
           const target = e.target.closest("button, a");
           if (!target) return;
@@ -307,7 +308,9 @@ const jsonLd = {
             target.getAttribute("title") ||
             "unlabeled";
           const type = target.tagName.toLowerCase();
-          const isOutbound = target.href && !target.href.includes(window.location.hostname);
+          const isOutbound = Boolean(
+            target.href && !target.href.includes(window.location.hostname),
+          );
 
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
@@ -318,6 +321,29 @@ const jsonLd = {
             element_id: target.id || null,
             outbound: isOutbound,
           });
+
+          const lang = document.documentElement.lang || "en";
+          if (target.matches("[data-resume-download]")) {
+            pushEvent("resume_download", { lang, link_url: target.href });
+          } else if (target.matches("[data-lang-switch]")) {
+            const toLang = target.getAttribute("href")?.includes("/id") ? "id" : "en";
+            pushEvent("language_switch", { from_lang: lang, to_lang: toLang });
+          } else if (target.matches("[data-social-link]")) {
+            pushEvent("social_click", {
+              network: target.getAttribute("data-social-link"),
+              link_url: target.href,
+            });
+          } else if (target.matches("[data-nav-section]")) {
+            pushEvent("section_nav", {
+              section: target.getAttribute("data-nav-section"),
+              lang,
+            });
+          } else if (isOutbound) {
+            pushEvent("outbound_click", {
+              link_text: label,
+              link_url: target.href,
+            });
+          }
         });
 
         // --- Core Web Vitals: Largest Contentful Paint (LCP) ---
