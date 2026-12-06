@@ -37,12 +37,7 @@
         "Menyederhanakan alur integrasi lintas sistem untuk memangkas proses berulang dan meningkatkan efisiensi operasional.",
         "Menyiapkan pipeline CI/CD otomatis di GitLab CI agar proses rilis lebih cepat dan konsisten."
       ],
-      "skills": [
-        "Go",
-        "Vue.js",
-        "Docker",
-        "GitLab"
-      ],
+      "skills": ["Go", "Vue.js", "Docker", "GitLab"],
       "url": "https://brilife.co.id/"
     },
     {
@@ -58,12 +53,7 @@
         "Menambahkan pengujian end-to-end dengan Playwright untuk mencegah regresi sebelum rilis ke produksi.",
         "Mengoptimalkan performa rendering pada halaman detail produk."
       ],
-      "skills": [
-        "JavaScript",
-        "Vue.js",
-        "Playwright",
-        "Linux"
-      ]
+      "skills": ["JavaScript", "Vue.js", "Playwright", "Linux"]
     },
     {
       "name": "Frisidea",
@@ -78,12 +68,7 @@
         "Membangun portal layanan pelanggan berbasis web bagi pemegang polis asuransi.",
         "Mengelola konfigurasi Nginx dan deployment pada server Linux."
       ],
-      "skills": [
-        "JavaScript",
-        "React",
-        "Vite",
-        "Linux"
-      ]
+      "skills": ["JavaScript", "React", "Vite", "Linux"]
     },
     {
       "name": "BRI Life",
@@ -97,15 +82,7 @@
         "Mengembangkan dan memelihara aplikasi web 'Digiform' dengan React serta REST API berbasis Express.js.",
         "Menangani tiga proyek aplikasi sekaligus, termasuk konfigurasi server Linux dan rilis produksi."
       ],
-      "skills": [
-        "JavaScript",
-        "React",
-        "Flutter",
-        "Express.js",
-        "SQL Server",
-        "Linux",
-        "Node.js"
-      ]
+      "skills": ["JavaScript", "React", "Flutter", "Express.js", "SQL Server", "Linux", "Node.js"]
     }
   ],
   "education": [
@@ -124,42 +101,22 @@
     {
       "name": "Web Development",
       "level": "Master",
-      "keywords": [
-        "Vue.js",
-        "React.js",
-        "TypeScript",
-        "JavaScript (ES6+)",
-        "HTML5/CSS3"
-      ]
+      "keywords": ["Vue.js", "React.js", "TypeScript", "JavaScript (ES6+)", "HTML5/CSS3"]
     },
     {
       "name": "Mobile Development",
       "level": "Intermediate",
-      "keywords": [
-        "Flutter",
-        "React Native",
-        "Dart"
-      ]
+      "keywords": ["Flutter", "React Native", "Dart"]
     },
     {
       "name": "Backend Development",
       "level": "Intermediate",
-      "keywords": [
-        "Express.js",
-        "Go",
-        "MySQL",
-        "RESTful APIs"
-      ]
+      "keywords": ["Express.js", "Go", "MySQL", "RESTful APIs"]
     },
     {
       "name": "DevOps & Infrastruktur",
       "level": "Intermediate",
-      "keywords": [
-        "Docker",
-        "CI/CD (GitHub Actions, GitLab CI)",
-        "Server Linux",
-        "Git"
-      ]
+      "keywords": ["Docker", "CI/CD (GitHub Actions, GitLab CI)", "Server Linux", "Git"]
     }
   ],
   "volunteer": [],
@@ -195,26 +152,17 @@
         "Menambahkan fitur impor file JSON Resume dan pengisian form manual",
         "Mengembangkan ekspor PDF yang dioptimalkan untuk sistem ATS"
       ],
-      "keywords": [
-        "Vue 3",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS"
-      ],
+      "keywords": ["Vue 3", "TypeScript", "Vite", "Tailwind CSS"],
       "url": "https://deanufriana.github.io/resume-lab/"
     },
     {
-      "name": "Simulasi KPR",
+      "name": "Simulasi Kredit",
       "startDate": "2018-03-01",
       "endDate": "2019-04-01",
-      "description": "Kalkulator KPR interaktif berbasis React dan Vite untuk menghitung estimasi cicilan bulanan dengan skema bunga fixed dan floating.",
+      "description": "Aplikasi simulasi kredit interaktif berbasis React dan Vite untuk menghitung estimasi cicilan bulanan serta membandingkan skema bunga fixed dan floating.",
       "highlights": [],
-      "keywords": [
-        "React",
-        "Vite",
-        "Web App"
-      ],
-      "url": "https://deanufriana.github.io/simulasi-kpr/"
+      "keywords": ["React", "Vite", "Web App"],
+      "url": "https://deanufriana.github.io/simulasi-kredit/"
     },
     {
       "name": "Sistem Skripsi",
@@ -222,11 +170,7 @@
       "endDate": "2019-04-01",
       "description": "Portal manajemen skripsi berbasis web (PHP & MySQL) yang memudahkan mahasiswa dan dosen pembimbing memantau pengajuan, jadwal bimbingan, dan persetujuan secara daring.",
       "highlights": [],
-      "keywords": [
-        "PHP",
-        "MySQL",
-        "Web App"
-      ],
+      "keywords": ["PHP", "MySQL", "Web App"],
       "url": "https://github.com/deanufriana/sistem_skripsi"
     }
   ],
