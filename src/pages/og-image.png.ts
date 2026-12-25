@@ -122,10 +122,7 @@ export const GET: APIRoute = async () => {
                 fontSize: "20px",
                 color: "#64748b",
               },
-              children: [
-                "Software Engineer Portfolio",
-                "Vue.js · TypeScript · Astro · Go",
-              ],
+              children: ["Software Engineer Portfolio", "Vue.js · TypeScript · Astro · Go"],
             },
           },
         ],

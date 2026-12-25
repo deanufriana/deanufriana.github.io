@@ -2,6 +2,7 @@
 import GitBranchIcon from "@/components/icons/GitBranchIcon.astro";
 import { useTranslations, type ui } from "@/i18n/ui";
 import type { GitHubLanguageShare, GitHubRepoMeta } from "@/lib/github";
+import { formatMonthYear } from "@/lib/resume";
 import type { Resume } from "@/schemas/resume";
 
 interface Props {
@@ -16,12 +17,6 @@ const { lang = "en", resume, yearsOfExperience, latestPush = null, languages = [
 
 const t = useTranslations(lang);
 const currentRole = resume.work[0];
-
-const formatMonthYear = (dateStr: string) =>
-  new Date(dateStr).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
-    month: "short",
-    year: "numeric",
-  });
 ---
 
 <section
@@ -68,7 +63,7 @@ const formatMonthYear = (dateStr: string) =>
       >
         {latestPush.name}
       </a>
-      <span>· {formatMonthYear(latestPush.pushedAt)}</span>
+      <span>· {formatMonthYear(latestPush.pushedAt, lang)}</span>
     </p>
   )}
 

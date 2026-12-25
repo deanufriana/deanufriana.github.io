@@ -3,6 +3,7 @@ import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import StarIcon from "@/components/icons/StarIcon.astro";
 import { useTranslations, type ui } from "@/i18n/ui";
 import type { GitHubRepoMeta } from "@/lib/github";
+import { formatMonthYear } from "@/lib/resume";
 import type { Project } from "@/schemas/resume";
 
 interface Props {
@@ -36,7 +37,7 @@ const enrichedProjects = projects.map((project) => {
   return {
     project,
     isGitHub: project.url.includes("github.com"),
-    year: project.startDate ? new Date(project.startDate).getFullYear() : "",
+    year: project.startDate ? new Date(project.startDate).getUTCFullYear() : "",
     repoMeta: slug ? (repoStats[slug] ?? null) : null,
   };
 });
@@ -47,12 +48,6 @@ const featuredSlugs = new Set(
 const extraRepos = recentRepos
   .filter((repo) => !featuredSlugs.has(repo.name.toLowerCase()))
   .slice(0, 3);
-
-const formatMonthYear = (dateStr: string) =>
-  new Date(dateStr).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
-    month: "short",
-    year: "numeric",
-  });
 ---
 
 <section id="projects">
@@ -126,7 +121,7 @@ const formatMonthYear = (dateStr: string) =>
                 </span>
               )}
               <span>
-                · {t("github.updated")} {formatMonthYear(repoMeta.pushedAt)}
+                · {t("github.updated")} {formatMonthYear(repoMeta.pushedAt, lang)}
               </span>
             </>
           )}
@@ -176,7 +171,7 @@ const formatMonthYear = (dateStr: string) =>
                   {repo.stars}
                 </span>
               )}
-              <span>{formatMonthYear(repo.pushedAt)}</span>
+              <span>{formatMonthYear(repo.pushedAt, lang)}</span>
             </div>
           </a>
         ))}

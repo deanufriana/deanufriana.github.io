@@ -71,7 +71,7 @@ const jsonLd = {
     <!-- Security & Privacy -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com;"
     />
     <meta
       name="referrer"
@@ -262,6 +262,18 @@ const jsonLd = {
         if (window.__trackingInitialized) return;
         window.__trackingInitialized = true;
 
+        window.dataLayer = window.dataLayer || [];
+        window.gtag =
+          window.gtag ||
+          function () {
+            // eslint-disable-next-line prefer-rest-params
+            window.dataLayer.push(arguments);
+          };
+
+        const trackEvent = (eventName, params) => {
+          window.gtag("event", eventName, params);
+        };
+
         // --- Scroll Milestone Tracking ---
         const milestones = [25, 50, 75, 90];
         const trackedMilestones = new Set();
@@ -281,9 +293,7 @@ const jsonLd = {
             milestones.forEach((m) => {
               if (scrollPercent >= m && !trackedMilestones.has(m)) {
                 trackedMilestones.add(m);
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                  event: "scroll",
+                trackEvent("scroll", {
                   percent_scrolled: m,
                 });
               }
@@ -291,11 +301,6 @@ const jsonLd = {
           },
           { passive: true },
         );
-
-        const pushEvent = (eventName, params) => {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push(["event", eventName, params]);
-        };
 
         // --- Global Click & Portfolio Event Tracking ---
         document.addEventListener("click", (e) => {
@@ -312,9 +317,7 @@ const jsonLd = {
             target.href && !target.href.includes(window.location.hostname),
           );
 
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: "click",
+          trackEvent("ui_click", {
             element_type: type,
             element_text: label,
             element_url: target.href || null,
@@ -324,22 +327,22 @@ const jsonLd = {
 
           const lang = document.documentElement.lang || "en";
           if (target.matches("[data-resume-download]")) {
-            pushEvent("resume_download", { lang, link_url: target.href });
+            trackEvent("resume_download", { lang, link_url: target.href });
           } else if (target.matches("[data-lang-switch]")) {
             const toLang = target.getAttribute("href")?.includes("/id") ? "id" : "en";
-            pushEvent("language_switch", { from_lang: lang, to_lang: toLang });
+            trackEvent("language_switch", { from_lang: lang, to_lang: toLang });
           } else if (target.matches("[data-social-link]")) {
-            pushEvent("social_click", {
+            trackEvent("social_click", {
               network: target.getAttribute("data-social-link"),
               link_url: target.href,
             });
           } else if (target.matches("[data-nav-section]")) {
-            pushEvent("section_nav", {
+            trackEvent("section_nav", {
               section: target.getAttribute("data-nav-section"),
               lang,
             });
           } else if (isOutbound) {
-            pushEvent("outbound_click", {
+            trackEvent("outbound_click", {
               link_text: label,
               link_url: target.href,
             });
@@ -372,9 +375,7 @@ const jsonLd = {
             const element = el ? el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") : "unknown";
 
             window.__lcpMetric = { value, rating, element };
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-              event: "web_vitals",
+            trackEvent("web_vitals", {
               metric_name: "LCP",
               metric_value: value,
               metric_rating: rating,

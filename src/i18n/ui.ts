@@ -27,7 +27,7 @@ export const ui = {
     "projects.liveDemo": "Live",
     "projects.personal": "Personal project",
     "projects.moreOnGithub": "More on GitHub",
-    "footer.builtWith": "Built with Astro & Vue.js",
+    "footer.builtWith": "Built with Astro & Tailwind CSS",
     "github.latestPush": "Latest push",
     "github.languages": "Public GitHub Languages",
     "github.updated": "Updated",
@@ -53,15 +53,15 @@ export const ui = {
     "projects.liveDemo": "Live",
     "projects.personal": "Proyek Pribadi",
     "projects.moreOnGithub": "Lainnya di GitHub",
-    "footer.builtWith": "Dibuat dengan Astro & Vue.js",
+    "footer.builtWith": "Dibuat dengan Astro & Tailwind CSS",
     "github.latestPush": "Pembaruan terbaru",
     "github.languages": "Bahasa di GitHub Publik",
     "github.updated": "Diperbarui",
   },
 } as const;
 
-export function useTranslations (lang: keyof typeof ui) {
-  return function t (key: keyof (typeof ui)[typeof defaultLang]) {
+export function useTranslations(lang: keyof typeof ui) {
+  return function t(key: keyof (typeof ui)[typeof defaultLang]) {
     return ui[lang][key] || ui[defaultLang][key];
   };
 }

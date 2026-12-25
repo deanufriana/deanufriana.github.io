@@ -19,6 +19,14 @@ interface CompanyAccumulator {
   allSkills: Set<string>;
 }
 
+export function formatMonthYear(dateStr: string, lang: string): string {
+  return new Date(dateStr).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export function calculateYearsOfExperience(workHistory: Work[]): number {
   if (workHistory.length === 0) return 0;
 
@@ -26,8 +34,8 @@ export function calculateYearsOfExperience(workHistory: Work[]): number {
   const startDates = workHistory.map((w) => new Date(w.startDate).getTime());
   const earliestDate = new Date(Math.min(...startDates));
   const months =
-    (now.getFullYear() - earliestDate.getFullYear()) * 12 +
-    (now.getMonth() - earliestDate.getMonth());
+    (now.getUTCFullYear() - earliestDate.getUTCFullYear()) * 12 +
+    (now.getUTCMonth() - earliestDate.getUTCMonth());
   return Math.max(0, Math.floor(months / 12));
 }
 

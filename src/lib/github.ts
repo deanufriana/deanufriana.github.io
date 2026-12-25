@@ -112,6 +112,33 @@ async function fetchRepoByteCounts(
   return byteTotals;
 }
 
+export function computeLanguageShares(weightSource: Map<string, number>): GitHubLanguageShare[] {
+  const topLangs = Array.from(weightSource.entries())
+    .filter(([, weight]) => weight > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  if (topLangs.length === 0) return [];
+
+  const total = topLangs.reduce((sum, [, weight]) => sum + weight, 0);
+  let remainingPercent = 100;
+
+  return topLangs.map(([name, count], idx) => {
+    const percent =
+      idx === topLangs.length - 1
+        ? Math.max(1, remainingPercent)
+        : Math.max(1, Math.round((count / total) * 100));
+    remainingPercent -= percent;
+
+    return {
+      name,
+      count,
+      percent,
+      color: LANGUAGE_COLORS[name] ?? "#64748b",
+    };
+  });
+}
+
 async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {
   try {
     const headers: Record<string, string> = {
@@ -132,7 +159,10 @@ async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {
       },
     );
 
-    if (!response.ok) return EMPTY_DATA;
+    if (!response.ok) {
+      console.warn(`[github] Failed to fetch repos for ${username}: HTTP ${response.status}`);
+      return EMPTY_DATA;
+    }
 
     const raw = (await response.json()) as RawGitHubRepo[];
     if (!Array.isArray(raw)) return EMPTY_DATA;
@@ -158,28 +188,7 @@ async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {
 
     const byteTotals = await fetchRepoByteCounts(ownedRepos, headers);
     const weightSource = byteTotals.size > 0 ? byteTotals : primaryLangCounts;
-
-    const topLangs = Array.from(weightSource.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5);
-
-    const total = topLangs.reduce((sum, [, weight]) => sum + weight, 0);
-    let remainingPercent = 100;
-
-    const languages: GitHubLanguageShare[] = topLangs.map(([name, count], idx) => {
-      const percent =
-        idx === topLangs.length - 1
-          ? Math.max(1, remainingPercent)
-          : Math.max(1, Math.round((count / total) * 100));
-      remainingPercent -= percent;
-
-      return {
-        name,
-        count,
-        percent,
-        color: LANGUAGE_COLORS[name] ?? "#64748b",
-      };
-    });
+    const languages = computeLanguageShares(weightSource);
 
     return {
       repos,
@@ -187,7 +196,8 @@ async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {
       languages,
       recentRepos,
     };
-  } catch {
+  } catch (error) {
+    console.warn(`[github] Failed to load portfolio data for ${username}:`, error);
     return EMPTY_DATA;
   }
 }

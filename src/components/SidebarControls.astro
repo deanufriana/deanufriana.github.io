@@ -1,0 +1,70 @@
+---
+import MoonIcon from "@/components/icons/MoonIcon.astro";
+import SunIcon from "@/components/icons/SunIcon.astro";
+import type { ui } from "@/i18n/ui";
+
+interface Props {
+  lang: keyof typeof ui;
+  targetLangUrl: string;
+  langTitle: string;
+  variant: "mobile" | "desktop";
+}
+
+const { lang, targetLangUrl, langTitle, variant } = Astro.props;
+const isMobile = variant === "mobile";
+const pillActiveClass = isMobile ? "lang-pill-active-mobile" : "lang-pill-active";
+const iconSize = isMobile ? 18 : 16;
+---
+
+<div class="flex items-center gap-1.5">
+  <a
+    href={targetLangUrl}
+    data-lang-switch
+    class:list={[
+      "border-border relative inline-flex items-center rounded-full border p-0.5 text-[11px] font-bold tracking-wide transition-colors",
+      isMobile ? "bg-background/80 h-8" : "bg-background/70 hover:border-foreground/20 h-7",
+    ]}
+    title={langTitle}
+    aria-label={langTitle}
+  >
+    <span
+      class:list={[
+        "relative z-10 rounded-full px-2 py-0.5 transition-colors duration-200",
+        lang === "en"
+          ? `${pillActiveClass} bg-brand text-white shadow-xs`
+          : "text-muted-foreground hover:text-foreground",
+      ]}
+    >
+      EN
+    </span>
+    <span
+      class:list={[
+        "relative z-10 rounded-full px-2 py-0.5 transition-colors duration-200",
+        lang === "id"
+          ? `${pillActiveClass} bg-brand text-white shadow-xs`
+          : "text-muted-foreground hover:text-foreground",
+      ]}
+    >
+      ID
+    </span>
+  </a>
+  <button
+    type="button"
+    data-theme-toggle
+    class:list={[
+      "hover:bg-accent inline-flex cursor-pointer items-center justify-center rounded-md p-2 transition-colors",
+      isMobile ? "min-h-11 min-w-11" : "min-h-9 min-w-9",
+    ]}
+    title="Toggle color theme"
+    aria-label="Toggle color theme"
+  >
+    <SunIcon
+      size={iconSize}
+      class="text-brand hidden dark:block"
+    />
+    <MoonIcon
+      size={iconSize}
+      class="block dark:hidden"
+    />
+  </button>
+</div>

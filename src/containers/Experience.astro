@@ -2,7 +2,7 @@
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import ChevronDownIcon from "@/components/icons/ChevronDownIcon.astro";
 import { useTranslations, type ui } from "@/i18n/ui";
-import { groupWorkByCompany } from "@/lib/resume";
+import { formatMonthYear, groupWorkByCompany } from "@/lib/resume";
 import type { Work } from "@/schemas/resume";
 
 interface Props {
@@ -14,13 +14,8 @@ const { lang = "en", work } = Astro.props;
 const t = useTranslations(lang);
 const groupedWork = groupWorkByCompany(work);
 
-const formatDate = (date: string | undefined | null) => {
-  if (!date) return t("experience.present");
-  return new Date(date).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
-    year: "numeric",
-    month: "short",
-  });
-};
+const formatDate = (date: string | undefined | null) =>
+  date ? formatMonthYear(date, lang) : t("experience.present");
 ---
 
 <section

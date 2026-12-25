@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ui } from "../src/i18n/ui.ts";
-import { calculateYearsOfExperience, groupWorkByCompany } from "../src/lib/resume.ts";
+import { computeLanguageShares } from "../src/lib/github.ts";
+import {
+  calculateYearsOfExperience,
+  formatMonthYear,
+  groupWorkByCompany,
+} from "../src/lib/resume.ts";
 
 test("i18n en and id dictionaries have identical keys", () => {
   const enKeys = Object.keys(ui.en).sort();
@@ -11,8 +16,12 @@ test("i18n en and id dictionaries have identical keys", () => {
 });
 
 test("en and id resume JSONs have matching work and project counts", () => {
-  const en = JSON.parse(readFileSync(new URL("../src/data/resume/en.json", import.meta.url), "utf8"));
-  const id = JSON.parse(readFileSync(new URL("../src/data/resume/id.json", import.meta.url), "utf8"));
+  const en = JSON.parse(
+    readFileSync(new URL("../src/data/resume/en.json", import.meta.url), "utf8"),
+  );
+  const id = JSON.parse(
+    readFileSync(new URL("../src/data/resume/id.json", import.meta.url), "utf8"),
+  );
 
   assert.equal(en.work.length, id.work.length);
   assert.equal(en.projects.length, id.projects.length);
@@ -20,7 +29,9 @@ test("en and id resume JSONs have matching work and project counts", () => {
 });
 
 test("calculateYearsOfExperience returns non-negative integer years", () => {
-  const en = JSON.parse(readFileSync(new URL("../src/data/resume/en.json", import.meta.url), "utf8"));
+  const en = JSON.parse(
+    readFileSync(new URL("../src/data/resume/en.json", import.meta.url), "utf8"),
+  );
   const years = calculateYearsOfExperience(en.work);
 
   assert.equal(calculateYearsOfExperience([]), 0);
@@ -56,4 +67,28 @@ test("groupWorkByCompany groups roles by company and aggregates skills", () => {
   assert.equal(grouped[0].endDate, "");
   assert.equal(grouped[0].hasHighlights, true);
   assert.deepEqual(grouped[0].allSkills, ["Vue", "TypeScript", "Astro"]);
+});
+
+test("formatMonthYear formats dates in UTC without shifting months", () => {
+  assert.equal(formatMonthYear("2025-11-01", "en"), "Nov 2025");
+  assert.equal(formatMonthYear("2025-01-01", "en"), "Jan 2025");
+});
+
+test("computeLanguageShares normalizes percentages to 100 and handles empty input", () => {
+  assert.deepEqual(computeLanguageShares(new Map()), []);
+
+  const shares = computeLanguageShares(
+    new Map([
+      ["TypeScript", 500],
+      ["Go", 300],
+      ["Vue", 200],
+    ]),
+  );
+
+  assert.equal(shares.length, 3);
+  assert.equal(shares[0].name, "TypeScript");
+  assert.equal(
+    shares.reduce((sum, item) => sum + item.percent, 0),
+    100,
+  );
 });
