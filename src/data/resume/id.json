@@ -142,6 +142,19 @@
   "references": [],
   "projects": [
     {
+      "name": "Tunaique",
+      "startDate": "2026-12-01",
+      "endDate": null,
+      "description": "Aplikasi kasir (POS) lintas platform berbasis offline-first beserta backend cloud. Menggunakan React 19, Tauri v2, dan SQLite untuk kasir, dipadukan dengan Go, PostgreSQL, dan portal web Vue 3.",
+      "highlights": [
+        "Membangun aplikasi POS desktop offline-first dengan React 19, TypeScript, Tauri v2, dan antrean sinkronisasi SQLite lokal",
+        "Merancang backend multi-tenant berbasis Go dan PostgreSQL dengan perhitungan uang presisi integer, RBAC, lisensi offline Ed25519, dan blok faktur offline",
+        "Mengembangkan portal web Vue 3 serta rilis otomatis bertanda tangan untuk macOS dan Windows melalui GitHub Actions dan Tauri updater"
+      ],
+      "keywords": ["Tauri v2", "React 19", "Go", "PostgreSQL", "Vue 3", "SQLite"],
+      "url": "https://tunaique.app"
+    },
+    {
       "name": "Resume Lab",
       "startDate": "2025-10-01",
       "endDate": "2025-10-10",

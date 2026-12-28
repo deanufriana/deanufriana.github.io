@@ -142,6 +142,19 @@
   "references": [],
   "projects": [
     {
+      "name": "Tunaique",
+      "startDate": "2026-12-01",
+      "endDate": null,
+      "description": "Cross-platform offline-first Point of Sale (POS) desktop app and cloud backend. Built with React 19, Tauri v2, and SQLite for the till, paired with a Go, PostgreSQL, and Vue 3 portal.",
+      "highlights": [
+        "Built an offline-first desktop POS app with React 19, TypeScript, Tauri v2, and local SQLite sync outbox",
+        "Engineered a multi-tenant Go and PostgreSQL backend with integer-safe money arithmetic, RBAC, Ed25519 offline licensing, and offline invoice blocks",
+        "Developed a Vue 3 web portal and automated signed macOS/Windows releases via GitHub Actions and Tauri updater"
+      ],
+      "keywords": ["Tauri v2", "React 19", "Go", "PostgreSQL", "Vue 3", "SQLite"],
+      "url": "https://tunaique.app"
+    },
+    {
       "name": "Resume Lab",
       "startDate": "2025-10-01",
       "endDate": "2025-10-10",
