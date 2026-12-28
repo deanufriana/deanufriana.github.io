@@ -73,8 +73,11 @@ export const ui = {
   },
 } as const;
 
-export function useTranslations(lang: keyof typeof ui) {
-  return function t(key: keyof (typeof ui)[typeof defaultLang]) {
+export type Lang = keyof typeof ui;
+export type UIKey = keyof (typeof ui)[typeof defaultLang];
+
+export function useTranslations(lang: Lang) {
+  return function t(key: UIKey) {
     return ui[lang][key] || ui[defaultLang][key];
   };
 }

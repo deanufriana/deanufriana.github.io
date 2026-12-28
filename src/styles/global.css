@@ -8,41 +8,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --brand: #1d4ed8;
-  --background: #ffffff;
-  --sidebar: #f4f6f9;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --primary: #0f172a;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #f1f5f9;
-  --border: #e2e8f0;
-  --ring: #1d4ed8;
+  color-scheme: light;
+  --brand: light-dark(#1d4ed8, #60a5fa);
+  --background: light-dark(#ffffff, #0f172a);
+  --sidebar: light-dark(#f4f6f9, #162033);
+  --foreground: light-dark(#0f172a, #f8fafc);
+  --card: light-dark(#ffffff, #162033);
+  --primary: light-dark(#0f172a, #f8fafc);
+  --secondary: light-dark(#f1f5f9, #1e293b);
+  --secondary-foreground: light-dark(#0f172a, #f8fafc);
+  --muted: light-dark(#f1f5f9, #1e293b);
+  --muted-foreground: light-dark(#475569, #94a3b8);
+  --accent: light-dark(#f1f5f9, #1e293b);
+  --border: light-dark(#e2e8f0, #1e293b);
+  --ring: light-dark(#1d4ed8, #60a5fa);
 
-  --nav-bg: rgba(244, 246, 249, 0.9);
-  --nav-border: rgba(15, 23, 42, 0.08);
+  --nav-bg: light-dark(rgba(244, 246, 249, 0.9), rgba(22, 32, 51, 0.9));
+  --nav-border: light-dark(rgba(15, 23, 42, 0.08), rgba(248, 250, 252, 0.08));
 }
 
 .dark {
-  --brand: #60a5fa;
-  --background: #0f172a;
-  --sidebar: #162033;
-  --foreground: #f8fafc;
-  --card: #162033;
-  --primary: #f8fafc;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --border: #1e293b;
-  --ring: #60a5fa;
-
-  --nav-bg: rgba(22, 32, 51, 0.9);
-  --nav-border: rgba(248, 250, 252, 0.08);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -54,6 +40,18 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) var(--background);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {

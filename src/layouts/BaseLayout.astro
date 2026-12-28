@@ -1,6 +1,6 @@
 ---
 import contacts from "@/data/contacts.json";
-import { useTranslations } from "@/i18n/ui";
+import { useTranslations, type Lang } from "@/i18n/ui";
 import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 import interLatin700 from "@fontsource/inter/files/inter-latin-700-normal.woff2?url";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
@@ -9,7 +9,7 @@ import { ClientRouter } from "astro:transitions";
 interface Props {
   title: string;
   description: string;
-  lang?: string;
+  lang?: Lang;
   canonicalUrl?: string;
   ogImage?: string;
   showHreflang?: boolean;
@@ -27,8 +27,7 @@ const {
 } = Astro.props;
 
 const canonical = canonicalUrl || Astro.url.href;
-const locale = lang === "id" ? "id" : "en";
-const t = useTranslations(locale);
+const t = useTranslations(lang);
 
 // JSON-LD structured data
 const jsonLd = {

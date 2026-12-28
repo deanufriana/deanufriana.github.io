@@ -105,11 +105,9 @@ if (!win.__trackingInitialized) {
     let lcpReported = false;
 
     const lcpObserver = new PerformanceObserver((list) => {
-      const entries = list.getEntries();
-      if (entries.length > 0) {
-        lastLcpEntry = entries[entries.length - 1] as PerformanceEntry & {
-          element?: Element | null;
-        };
+      const latest = list.getEntries().at(-1);
+      if (latest) {
+        lastLcpEntry = latest;
       }
     });
 

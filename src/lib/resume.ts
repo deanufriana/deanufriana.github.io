@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/ui";
 import type { Work } from "@/schemas/resume";
 
 export interface GroupedCompany {
@@ -19,7 +20,7 @@ interface CompanyAccumulator {
   allSkills: Set<string>;
 }
 
-export function formatMonthYear(dateStr: string, lang: string): string {
+export function formatMonthYear(dateStr: string, lang: Lang): string {
   return new Date(dateStr).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
     month: "short",
     year: "numeric",

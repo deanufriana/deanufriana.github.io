@@ -82,6 +82,25 @@ function toRepoMeta(repo: RawGitHubRepo): GitHubRepoMeta {
   };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isRawGitHubRepo(value: unknown): value is RawGitHubRepo {
+  return (
+    isRecord(value) &&
+    typeof value.name === "string" &&
+    (typeof value.description === "string" || value.description === null) &&
+    typeof value.html_url === "string" &&
+    typeof value.fork === "boolean" &&
+    typeof value.stargazers_count === "number" &&
+    typeof value.forks_count === "number" &&
+    (typeof value.language === "string" || value.language === null) &&
+    typeof value.languages_url === "string" &&
+    typeof value.pushed_at === "string"
+  );
+}
+
 async function fetchRepoByteCounts(
   repos: RawGitHubRepo[],
   headers: Record<string, string>,
@@ -96,7 +115,8 @@ async function fetchRepoByteCounts(
         signal: AbortSignal.timeout(4000),
       });
       if (!res.ok) return null;
-      return (await res.json()) as Record<string, number>;
+      const data: unknown = await res.json();
+      return isRecord(data) ? data : null;
     }),
   );
 
@@ -116,10 +136,10 @@ export function extractRepoSlug(url: string): string | null {
   try {
     const parsed = new URL(url);
     const parts = parsed.pathname.split("/").filter(Boolean);
-    if (parsed.hostname.includes("github.com") && parts.length >= 2) {
+    if (parsed.hostname.includes("github.com") && parts[1]) {
       return parts[1].toLowerCase();
     }
-    if (parsed.hostname.endsWith("github.io") && parts.length >= 1) {
+    if (parsed.hostname.endsWith("github.io") && parts[0]) {
       return parts[0].toLowerCase();
     }
     return null;
@@ -152,7 +172,8 @@ export function computeLanguageShares(weightSource: Map<string, number>): GitHub
   const remaining = 100 - raw.reduce((sum, item) => sum + item.percent, 0);
   const byRemainder = [...raw].sort((a, b) => b.remainder - a.remainder || a.idx - b.idx);
   for (let i = 0; i < remaining; i++) {
-    byRemainder[i].percent += 1;
+    const entry = byRemainder[i];
+    if (entry) entry.percent += 1;
   }
 
   return raw.map(({ name, count, percent }) => ({
@@ -188,10 +209,10 @@ async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {
       return EMPTY_DATA;
     }
 
-    const raw = (await response.json()) as RawGitHubRepo[];
-    if (!Array.isArray(raw)) return EMPTY_DATA;
+    const payload: unknown = await response.json();
+    if (!Array.isArray(payload)) return EMPTY_DATA;
 
-    const ownedRepos = raw.filter((repo) => !repo.fork);
+    const ownedRepos = payload.filter(isRawGitHubRepo).filter((repo) => !repo.fork);
     if (ownedRepos.length === 0) return EMPTY_DATA;
 
     const repos: Record<string, GitHubRepoMeta> = {};
@@ -204,7 +225,10 @@ async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {
       }
     }
 
-    const latestPush = toRepoMeta(ownedRepos[0]);
+    const firstRepo = ownedRepos[0];
+    if (!firstRepo) return EMPTY_DATA;
+
+    const latestPush = toRepoMeta(firstRepo);
     const recentRepos = ownedRepos
       .filter((repo) => repo.name.toLowerCase() !== username.toLowerCase())
       .slice(0, 8)
