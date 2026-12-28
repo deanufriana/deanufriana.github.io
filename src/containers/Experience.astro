@@ -20,7 +20,7 @@ const formatDate = (date: string | undefined | null) =>
 
 <section
   id="experience"
-  class="animate-editorial-in enter-delay-4"
+  class="animate-editorial-in enter-delay-4 border-border/60 border-t pt-10"
 >
   <h2 class="text-muted-foreground mb-6 text-xs font-semibold tracking-wider uppercase">
     {t("experience.title")}
@@ -49,7 +49,7 @@ const formatDate = (date: string | undefined | null) =>
           )}
 
           {company.roles.length === 1 && (
-            <span class="text-muted-foreground text-xs font-medium">
+            <span class="text-muted-foreground text-xs font-medium tabular-nums">
               {formatDate(company.startDate)} -{" "}
               {company.endDate ? formatDate(company.endDate) : t("experience.present")}
             </span>
@@ -68,7 +68,7 @@ const formatDate = (date: string | undefined | null) =>
               <div class="flex flex-col gap-1">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <p class="text-foreground text-sm font-semibold">{role.position}</p>
-                  <span class="text-muted-foreground text-xs font-medium">
+                  <span class="text-muted-foreground text-xs font-medium tabular-nums">
                     {formatDate(role.startDate)} -{" "}
                     {role.endDate ? formatDate(role.endDate) : t("experience.present")}
                   </span>
@@ -106,14 +106,8 @@ const formatDate = (date: string | undefined | null) =>
             <div class="flex flex-col gap-4 pt-3 pb-1">
               {company.roles.map((role) => (
                 <div class="flex flex-col gap-2">
-                  {company.roles.length > 1 && (
-                    <div class="flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 class="text-foreground text-xs font-semibold">{role.position}</h4>
-                      <span class="text-muted-foreground text-xs">
-                        {formatDate(role.startDate)} -{" "}
-                        {role.endDate ? formatDate(role.endDate) : t("experience.present")}
-                      </span>
-                    </div>
+                  {company.roles.length > 1 && role.highlights.length > 0 && (
+                    <h4 class="text-foreground text-xs font-semibold">{role.position}</h4>
                   )}
 
                   {role.highlights.length > 0 && (

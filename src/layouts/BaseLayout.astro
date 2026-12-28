@@ -1,6 +1,9 @@
 ---
+import contacts from "@/data/contacts.json";
+import { useTranslations } from "@/i18n/ui";
 import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 import interLatin700 from "@fontsource/inter/files/inter-latin-700-normal.woff2?url";
+import { getAbsoluteLocaleUrl } from "astro:i18n";
 import { ClientRouter } from "astro:transitions";
 
 interface Props {
@@ -12,17 +15,20 @@ interface Props {
   showHreflang?: boolean;
 }
 
+const siteUrl = Astro.site?.href.replace(/\/$/, "") ?? "https://deanufriana.github.io";
+
 const {
   title,
   description,
   lang = "en",
   canonicalUrl,
-  ogImage = "https://deanufriana.github.io/og-image.png",
+  ogImage = new URL("/og-image.png", Astro.site ?? siteUrl).href,
   showHreflang = false,
 } = Astro.props;
 
-const siteUrl = "https://deanufriana.github.io";
 const canonical = canonicalUrl || Astro.url.href;
+const locale = lang === "id" ? "id" : "en";
+const t = useTranslations(locale);
 
 // JSON-LD structured data
 const jsonLd = {
@@ -31,11 +37,7 @@ const jsonLd = {
   name: "Devi Adi Nufriana",
   url: siteUrl,
   jobTitle: "Software Engineer",
-  sameAs: [
-    "https://www.linkedin.com/in/deanufriana",
-    "https://github.com/deanufriana",
-    "https://medium.com/@deanufriana",
-  ],
+  sameAs: contacts.map((c) => c.url).filter((url) => url.startsWith("https://")),
   knowsAbout: ["Vue.js", "React.js", "TypeScript", "JavaScript", "Go", "Flutter"],
 };
 ---
@@ -45,10 +47,6 @@ const jsonLd = {
   <head>
     <ClientRouter />
     <meta charset="UTF-8" />
-    <meta
-      http-equiv="X-UA-Compatible"
-      content="IE=edge"
-    />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
@@ -77,10 +75,6 @@ const jsonLd = {
       name="referrer"
       content="strict-origin-when-cross-origin"
     />
-    <meta
-      name="permissions-policy"
-      content="camera=(), microphone=(), geolocation=(), interest-cohort=()"
-    />
 
     <!-- Primary SEO -->
     <title>{title}</title>
@@ -101,17 +95,17 @@ const jsonLd = {
         <link
           rel="alternate"
           hreflang="en"
-          href={`${siteUrl}/`}
+          href={getAbsoluteLocaleUrl("en")}
         />
         <link
           rel="alternate"
           hreflang="id"
-          href={`${siteUrl}/id/`}
+          href={getAbsoluteLocaleUrl("id")}
         />
         <link
           rel="alternate"
           hreflang="x-default"
-          href={`${siteUrl}/`}
+          href={getAbsoluteLocaleUrl("en")}
         />
       </>
     )}
@@ -193,17 +187,16 @@ const jsonLd = {
     </script>
     <!-- Prevent FOUC: apply dark/light theme before render, respecting OS preference -->
     <script is:inline>
-      function applyTheme() {
+      function applyTheme(root = document.documentElement) {
         const theme = localStorage.getItem("theme");
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         if (theme === "dark" || (!theme && prefersDark)) {
-          document.documentElement.classList.add("dark");
+          root.classList.add("dark");
         } else {
-          document.documentElement.classList.remove("dark");
+          root.classList.remove("dark");
         }
       }
       applyTheme();
-      document.addEventListener("astro:after-swap", applyTheme);
 
       // Smooth language switch transition & scroll position preservation
       if (!window.__langTransitionInitialized) {
@@ -227,14 +220,7 @@ const jsonLd = {
         document.addEventListener("astro:before-swap", (event) => {
           const newRoot = event.newDocument.documentElement;
           newRoot.classList.add("no-intro");
-
-          const theme = localStorage.getItem("theme");
-          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          if (theme === "dark" || (!theme && prefersDark)) {
-            newRoot.classList.add("dark");
-          } else {
-            newRoot.classList.remove("dark");
-          }
+          applyTheme(newRoot);
 
           if (isLangTransition) {
             newRoot.classList.add("lang-transition");
@@ -257,157 +243,7 @@ const jsonLd = {
       }
     </script>
     <!-- Global Analytics & Interaction Tracking -->
-    <script is:inline>
-      (() => {
-        if (window.__trackingInitialized) return;
-        window.__trackingInitialized = true;
-
-        window.dataLayer = window.dataLayer || [];
-        window.gtag =
-          window.gtag ||
-          function () {
-            // eslint-disable-next-line prefer-rest-params
-            window.dataLayer.push(arguments);
-          };
-
-        const trackEvent = (eventName, params) => {
-          window.gtag("event", eventName, params);
-        };
-
-        // --- Scroll Milestone Tracking ---
-        const milestones = [25, 50, 75, 90];
-        const trackedMilestones = new Set();
-
-        document.addEventListener("astro:page-load", () => {
-          trackedMilestones.clear();
-        });
-
-        window.addEventListener(
-          "scroll",
-          () => {
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            if (scrollHeight <= 0) return;
-
-            const scrollPercent = Math.round((window.scrollY / scrollHeight) * 100);
-
-            milestones.forEach((m) => {
-              if (scrollPercent >= m && !trackedMilestones.has(m)) {
-                trackedMilestones.add(m);
-                trackEvent("scroll", {
-                  percent_scrolled: m,
-                });
-              }
-            });
-          },
-          { passive: true },
-        );
-
-        // --- Global Click & Portfolio Event Tracking ---
-        document.addEventListener("click", (e) => {
-          const target = e.target.closest("button, a");
-          if (!target) return;
-
-          const label =
-            target.textContent?.trim() ||
-            target.getAttribute("aria-label") ||
-            target.getAttribute("title") ||
-            "unlabeled";
-          const type = target.tagName.toLowerCase();
-          const isOutbound = Boolean(
-            target.href && !target.href.includes(window.location.hostname),
-          );
-
-          trackEvent("ui_click", {
-            element_type: type,
-            element_text: label,
-            element_url: target.href || null,
-            element_id: target.id || null,
-            outbound: isOutbound,
-          });
-
-          const lang = document.documentElement.lang || "en";
-          if (target.matches("[data-resume-download]")) {
-            trackEvent("resume_download", { lang, link_url: target.href });
-          } else if (target.matches("[data-lang-switch]")) {
-            const toLang = target.getAttribute("href")?.includes("/id") ? "id" : "en";
-            trackEvent("language_switch", { from_lang: lang, to_lang: toLang });
-          } else if (target.matches("[data-social-link]")) {
-            trackEvent("social_click", {
-              network: target.getAttribute("data-social-link"),
-              link_url: target.href,
-            });
-          } else if (target.matches("[data-nav-section]")) {
-            trackEvent("section_nav", {
-              section: target.getAttribute("data-nav-section"),
-              lang,
-            });
-          } else if (isOutbound) {
-            trackEvent("outbound_click", {
-              link_text: label,
-              link_url: target.href,
-            });
-          }
-        });
-
-        // --- Core Web Vitals: Largest Contentful Paint (LCP) ---
-        if (
-          "PerformanceObserver" in window &&
-          PerformanceObserver.supportedEntryTypes?.includes("largest-contentful-paint")
-        ) {
-          let lastLcpEntry = null;
-          let lcpReported = false;
-
-          const lcpObserver = new PerformanceObserver((list) => {
-            const entries = list.getEntries();
-            if (entries.length > 0) {
-              lastLcpEntry = entries[entries.length - 1];
-            }
-          });
-
-          const reportLcp = () => {
-            if (lcpReported || !lastLcpEntry) return;
-            lcpReported = true;
-            lcpObserver.disconnect();
-
-            const value = Math.round(lastLcpEntry.startTime);
-            const rating = value <= 2500 ? "good" : value <= 4000 ? "needs-improvement" : "poor";
-            const el = lastLcpEntry.element;
-            const element = el ? el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") : "unknown";
-
-            window.__lcpMetric = { value, rating, element };
-            trackEvent("web_vitals", {
-              metric_name: "LCP",
-              metric_value: value,
-              metric_rating: rating,
-              lcp_element: element,
-            });
-          };
-
-          try {
-            lcpObserver.observe({ type: "largest-contentful-paint", buffered: true });
-
-            if (document.readyState === "complete") {
-              requestAnimationFrame(reportLcp);
-            } else {
-              window.addEventListener("load", () => requestAnimationFrame(reportLcp), {
-                once: true,
-              });
-            }
-
-            window.addEventListener("keydown", reportLcp, { once: true, capture: true });
-            window.addEventListener("pointerdown", reportLcp, { once: true, capture: true });
-            window.addEventListener("pagehide", reportLcp, { once: true });
-            document.addEventListener("visibilitychange", () => {
-              if (document.visibilityState === "hidden") {
-                reportLcp();
-              }
-            });
-          } catch {
-            // Ignore unsupported observer options in older browsers
-          }
-        }
-      })();
-    </script>
+    <script src="../scripts/analytics.ts"></script>
   </head>
   <body class="antialiased">
     <div id="scroll-progress"></div>
@@ -415,7 +251,7 @@ const jsonLd = {
       href="#main-content"
       class="skip-link"
     >
-      Skip to content
+      {t("nav.skipToContent")}
     </a>
     <slot />
   </body>

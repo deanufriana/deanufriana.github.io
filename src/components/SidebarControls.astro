@@ -1,7 +1,7 @@
 ---
 import MoonIcon from "@/components/icons/MoonIcon.astro";
 import SunIcon from "@/components/icons/SunIcon.astro";
-import type { ui } from "@/i18n/ui";
+import { useTranslations, type ui } from "@/i18n/ui";
 
 interface Props {
   lang: keyof typeof ui;
@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { lang, targetLangUrl, langTitle, variant } = Astro.props;
+const t = useTranslations(lang);
 const isMobile = variant === "mobile";
 const pillActiveClass = isMobile ? "lang-pill-active-mobile" : "lang-pill-active";
 const iconSize = isMobile ? 18 : 16;
@@ -51,12 +52,14 @@ const iconSize = isMobile ? 18 : 16;
   <button
     type="button"
     data-theme-toggle
+    data-label-light={t("theme.toLight")}
+    data-label-dark={t("theme.toDark")}
     class:list={[
       "hover:bg-accent inline-flex cursor-pointer items-center justify-center rounded-md p-2 transition-colors",
       isMobile ? "min-h-11 min-w-11" : "min-h-9 min-w-9",
     ]}
-    title="Toggle color theme"
-    aria-label="Toggle color theme"
+    title={t("theme.toggle")}
+    aria-label={t("theme.toggle")}
   >
     <SunIcon
       size={iconSize}

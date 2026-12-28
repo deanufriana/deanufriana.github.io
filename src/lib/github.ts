@@ -112,6 +112,22 @@ async function fetchRepoByteCounts(
   return byteTotals;
 }
 
+export function extractRepoSlug(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    const parts = parsed.pathname.split("/").filter(Boolean);
+    if (parsed.hostname.includes("github.com") && parts.length >= 2) {
+      return parts[1].toLowerCase();
+    }
+    if (parsed.hostname.endsWith("github.io") && parts.length >= 1) {
+      return parts[0].toLowerCase();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function computeLanguageShares(weightSource: Map<string, number>): GitHubLanguageShare[] {
   const topLangs = Array.from(weightSource.entries())
     .filter(([, weight]) => weight > 0)
@@ -121,22 +137,30 @@ export function computeLanguageShares(weightSource: Map<string, number>): GitHub
   if (topLangs.length === 0) return [];
 
   const total = topLangs.reduce((sum, [, weight]) => sum + weight, 0);
-  let remainingPercent = 100;
-
-  return topLangs.map(([name, count], idx) => {
-    const percent =
-      idx === topLangs.length - 1
-        ? Math.max(1, remainingPercent)
-        : Math.max(1, Math.round((count / total) * 100));
-    remainingPercent -= percent;
-
+  const raw = topLangs.map(([name, count], idx) => {
+    const exact = (count / total) * 100;
+    const floor = Math.floor(exact);
     return {
       name,
       count,
-      percent,
-      color: LANGUAGE_COLORS[name] ?? "#64748b",
+      idx,
+      percent: floor,
+      remainder: exact - floor,
     };
   });
+
+  const remaining = 100 - raw.reduce((sum, item) => sum + item.percent, 0);
+  const byRemainder = [...raw].sort((a, b) => b.remainder - a.remainder || a.idx - b.idx);
+  for (let i = 0; i < remaining; i++) {
+    byRemainder[i].percent += 1;
+  }
+
+  return raw.map(({ name, count, percent }) => ({
+    name,
+    count,
+    percent,
+    color: LANGUAGE_COLORS[name] ?? "#64748b",
+  }));
 }
 
 async function loadGitHubData(username: string): Promise<GitHubPortfolioData> {

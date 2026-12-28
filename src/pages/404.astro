@@ -8,26 +8,36 @@ import "../styles/global.css";
   title="404 - Page Not Found"
   description="The page you're looking for doesn't exist."
 >
-  <main class="relative flex min-h-screen items-center justify-center overflow-hidden">
-    <div class="relative z-10 mx-auto max-w-2xl px-6 text-center">
-      <div class="animate-fade-in-up">
-        <h1 class="text-foreground font-serif text-8xl font-bold italic md:text-9xl">404</h1>
-        <h2 class="text-foreground mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-          Page Not Found
-        </h2>
-        <p class="text-muted-foreground mt-6 text-lg leading-relaxed">
-          The page you are looking for might have been removed, had its name changed, or is
-          temporarily unavailable.
-        </p>
-        <div class="mt-10 flex justify-center">
-          <a
-            href="/"
-            class="bg-foreground text-background focus-visible:border-ring focus-visible:ring-ring/50 inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium whitespace-nowrap transition-colors outline-none hover:opacity-90 focus-visible:ring-[3px] active:scale-[0.98] has-[>svg]:px-6 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-          >
-            <HomeIcon size={18} />
-            Back to Home
-          </a>
-        </div>
+  <main class="relative flex min-h-dvh items-center justify-center overflow-hidden px-6">
+    <div class="animate-fade-in-up relative z-10 mx-auto max-w-lg text-center">
+      <a
+        href="/"
+        class="text-foreground inline-block text-base font-bold transition-opacity hover:opacity-80"
+      >
+        Devi<span class="text-brand">.</span>
+      </a>
+      <h1 class="text-foreground mt-6 font-serif text-8xl font-normal italic md:text-9xl">404</h1>
+      <h2 class="text-foreground mt-4 text-xl font-bold tracking-tight sm:text-2xl">
+        Page Not Found
+      </h2>
+      <p class="text-muted-foreground mt-4 text-sm leading-relaxed sm:text-base">
+        The page you are looking for might have been removed, had its name changed, or is
+        temporarily unavailable.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="bg-foreground text-background inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90 active:scale-[0.98]"
+        >
+          <HomeIcon size={16} />
+          Back to Home
+        </a>
+        <a
+          href="/id/"
+          class="border-border text-muted-foreground hover:text-foreground hover:border-foreground/25 inline-flex min-h-10 items-center justify-center rounded-md border px-5 py-2 text-sm font-medium transition-colors"
+        >
+          Bahasa Indonesia
+        </a>
       </div>
     </div>
   </main>

@@ -1,13 +1,12 @@
 ---
-import DownloadIcon from "@/components/icons/DownloadIcon.astro";
 import ExternalLinkIcon from "@/components/icons/ExternalLinkIcon.astro";
 import GitHubIcon from "@/components/icons/GitHubIcon.astro";
 import GlobeIcon from "@/components/icons/GlobeIcon.astro";
 import LinkedInIcon from "@/components/icons/LinkedInIcon.astro";
 import MailIcon from "@/components/icons/MailIcon.astro";
 import MediumIcon from "@/components/icons/MediumIcon.astro";
-import SidebarControls from "@/components/SidebarControls.astro";
 import UpworkIcon from "@/components/icons/UpworkIcon.astro";
+import SidebarControls from "@/components/SidebarControls.astro";
 import contacts from "@/data/contacts.json";
 import { useTranslations, type ui } from "@/i18n/ui";
 import type { Basics } from "@/schemas/resume";
@@ -27,8 +26,6 @@ const navLinks = [
   { id: "projects", href: "#projects", label: t("nav.projects") },
 ];
 
-const upworkProfile = basics.profiles.find((p) => p.network.toLowerCase() === "upwork");
-
 const contactLabels: Record<string, string> = {
   gmail: "Email",
   github: "GitHub",
@@ -40,7 +37,7 @@ const contactLabels: Record<string, string> = {
 const firstName = basics.name.split(" ")[0];
 const givenNames = basics.name.split(" ").slice(0, 2).join(" ");
 const familyNames = basics.name.split(" ").slice(2).join(" ");
-const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
+const langTitle = t("lang.switchTitle");
 ---
 
 <!-- Mobile Compact Top Bar -->
@@ -63,7 +60,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
 </header>
 
 <!-- Tinted Fixed Left Dossier Sidebar (Desktop) / Intro Header (Mobile) -->
-<aside class="bg-sidebar border-border dossier-divider relative flex flex-col justify-between gap-10 border-b px-6 pt-24 pb-12 sm:px-10 lg:sticky lg:top-0 lg:h-dvh lg:w-[40%] lg:shrink-0 lg:border-b-0 lg:px-12 lg:py-16 xl:w-[38%] xl:px-16">
+<aside class="bg-sidebar border-border dossier-divider relative flex flex-col justify-between gap-10 border-b px-6 pt-24 pb-12 sm:px-10 lg:sticky lg:top-0 lg:h-dvh lg:w-[40%] lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:px-12 lg:py-16 xl:w-[38%] xl:px-16">
   <div class="flex flex-col gap-8">
     <!-- Desktop Utility Row -->
     <div class="animate-editorial-in hidden items-center justify-between lg:flex print:hidden">
@@ -107,7 +104,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
 
       <!-- Simple Section Nav -->
       <nav
-        aria-label="Section navigation"
+        aria-label={t("nav.label")}
         class="animate-editorial-in enter-delay-4 hidden items-center gap-6 lg:flex print:hidden"
       >
         {navLinks.map((link) => (
@@ -141,7 +138,7 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
             rel="noopener noreferrer"
             data-social-link={contact.icon}
             title={label}
-            aria-label={`Visit my ${label} profile`}
+            aria-label={t("social.visitProfile").replace("{label}", label)}
             class="border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/25 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border transition-colors lg:min-h-9 lg:min-w-9"
           >
             {contact.icon === "gmail" && <MailIcon size={16} />}
@@ -159,17 +156,6 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
 
     <!-- Secondary Text Links -->
     <div class="flex items-center gap-3 text-xs font-medium">
-      {upworkProfile && (
-        <a
-          href={upworkProfile.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
-        >
-          {t("hero.upwork")}
-          <ExternalLinkIcon size={12} />
-        </a>
-      )}
       <a
         href="https://registry.jsonresume.org/deanufriana"
         target="_blank"
@@ -177,8 +163,8 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
         data-resume-download
         class="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1 transition-colors lg:min-h-9"
       >
-        {t("hero.downloadCv")}
-        <DownloadIcon size={12} />
+        {t("hero.viewCv")}
+        <ExternalLinkIcon size={12} />
       </a>
     </div>
   </div>
@@ -201,8 +187,10 @@ const langTitle = lang === "en" ? "Switch to Indonesian" : "Switch to English";
 
     const syncThemeButtons = () => {
       const isDark = document.documentElement.classList.contains("dark");
-      const label = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
       themeButtons.forEach((btn) => {
+        const label = isDark
+          ? btn.dataset.labelLight || "Switch to Light Mode"
+          : btn.dataset.labelDark || "Switch to Dark Mode";
         btn.title = label;
         btn.setAttribute("aria-label", label);
       });

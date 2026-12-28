@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ui } from "../src/i18n/ui.ts";
-import { computeLanguageShares } from "../src/lib/github.ts";
+import { computeLanguageShares, extractRepoSlug } from "../src/lib/github.ts";
 import {
   calculateYearsOfExperience,
   formatMonthYear,
@@ -91,4 +91,32 @@ test("computeLanguageShares normalizes percentages to 100 and handles empty inpu
     shares.reduce((sum, item) => sum + item.percent, 0),
     100,
   );
+
+  const skewed = computeLanguageShares(
+    new Map([
+      ["TypeScript", 40],
+      ["Vue", 40],
+      ["Go", 40],
+      ["CSS", 1],
+      ["Shell", 1],
+    ]),
+  );
+  assert.equal(
+    skewed.reduce((sum, item) => sum + item.percent, 0),
+    100,
+  );
+});
+
+test("extractRepoSlug parses github.com, github.io, and rejects non-repo URLs", () => {
+  const cases = [
+    ["https://github.com/deanufriana/sistem_skripsi", "sistem_skripsi"],
+    ["https://github.com/deanufriana/MyRepo/tree/main", "myrepo"],
+    ["https://deanufriana.github.io/resume-lab/", "resume-lab"],
+    ["https://tunaique.app", null],
+    ["not-a-url", null],
+  ];
+
+  for (const [url, expected] of cases) {
+    assert.equal(extractRepoSlug(url), expected, `Failed for ${url}`);
+  }
 });

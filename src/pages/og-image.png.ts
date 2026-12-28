@@ -11,8 +11,12 @@ export const GET: APIRoute = async () => {
     return new Response("Resume entry not found", { status: 404 });
   }
 
-  const { basics } = entry.data;
+  const { basics, skills } = entry.data;
   const location = [basics.location?.city, basics.location?.region].filter(Boolean).join(", ");
+  const skillSummary = skills
+    .flatMap((group) => group.keywords)
+    .slice(0, 4)
+    .join(" · ");
 
   const [interRegular, interBold] = await Promise.all([
     readFile(resolve("node_modules/@fontsource/inter/files/inter-latin-400-normal.woff")),
@@ -122,7 +126,7 @@ export const GET: APIRoute = async () => {
                 fontSize: "20px",
                 color: "#64748b",
               },
-              children: ["Software Engineer Portfolio", "Vue.js · TypeScript · Astro · Go"],
+              children: ["Software Engineer Portfolio", skillSummary],
             },
           },
         ],

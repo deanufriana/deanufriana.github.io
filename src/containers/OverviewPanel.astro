@@ -35,7 +35,7 @@ const currentRole = resume.work[0];
     )}
     <div>
       <dt class="text-muted-foreground text-xs font-medium">{t("overview.experience")}</dt>
-      <dd class="text-foreground mt-0.5 text-sm font-semibold">
+      <dd class="text-foreground mt-0.5 text-sm font-semibold tabular-nums">
         {yearsOfExperience}+ {t("overview.yearsSuffix")}
       </dd>
     </div>
@@ -89,7 +89,7 @@ const currentRole = resume.work[0];
       >
         {languages.map((langItem) => (
           <span
-            class="h-full"
+            class="h-full min-w-[3px]"
             style={`width: ${langItem.percent}%; background-color: ${langItem.color}`}
             title={`${langItem.name} ${langItem.percent}%`}
           />
@@ -104,7 +104,7 @@ const currentRole = resume.work[0];
               aria-hidden="true"
             />
             <span class="text-foreground font-medium">{langItem.name}</span>
-            <span>{langItem.percent}%</span>
+            <span class="tabular-nums">{langItem.percent}%</span>
           </span>
         ))}
       </div>

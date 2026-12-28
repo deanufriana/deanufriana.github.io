@@ -2,7 +2,7 @@
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import StarIcon from "@/components/icons/StarIcon.astro";
 import { useTranslations, type ui } from "@/i18n/ui";
-import type { GitHubRepoMeta } from "@/lib/github";
+import { extractRepoSlug, type GitHubRepoMeta } from "@/lib/github";
 import { formatMonthYear } from "@/lib/resume";
 import type { Project } from "@/schemas/resume";
 
@@ -15,22 +15,6 @@ interface Props {
 
 const { lang = "en", projects, repoStats = {}, recentRepos = [] } = Astro.props;
 const t = useTranslations(lang);
-
-const extractRepoSlug = (url: string): string | null => {
-  try {
-    const parsed = new URL(url);
-    const parts = parsed.pathname.split("/").filter(Boolean);
-    if (parsed.hostname.includes("github.com") && parts.length >= 2) {
-      return parts[1].toLowerCase();
-    }
-    if (parsed.hostname.endsWith("github.io") && parts.length >= 1) {
-      return parts[0].toLowerCase();
-    }
-    return null;
-  } catch {
-    return null;
-  }
-};
 
 const enrichedProjects = projects.map((project) => {
   const slug = extractRepoSlug(project.url);
@@ -50,7 +34,10 @@ const extraRepos = recentRepos
   .slice(0, 3);
 ---
 
-<section id="projects">
+<section
+  id="projects"
+  class="border-border/60 border-t pt-10"
+>
   <div class="reveal-on-scroll">
     <h2 class="text-muted-foreground mb-2 text-xs font-semibold tracking-wider uppercase">
       {t("projects.title")}
@@ -66,8 +53,8 @@ const extraRepos = recentRepos
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`View project: ${project.name}`}
-          class="absolute inset-0 z-10"
+          aria-label={t("projects.viewProject").replace("{name}", project.name)}
+          class="absolute inset-0 z-10 rounded-lg"
         />
 
         {/* Project Header */}
@@ -86,7 +73,7 @@ const extraRepos = recentRepos
             >
               {isGitHub ? t("projects.openSource") : t("projects.liveDemo")}
             </span>
-            {year && <span class="text-muted-foreground text-xs">{year}</span>}
+            {year && <span class="text-muted-foreground text-xs tabular-nums">{year}</span>}
           </div>
           <ArrowUpRightIcon
             size={15}
@@ -109,10 +96,10 @@ const extraRepos = recentRepos
           {repoMeta && (
             <>
               {repoMeta.language && (
-                <span class="text-muted-foreground font-medium">· {repoMeta.language}</span>
+                <span class="text-muted-foreground font-medium">{repoMeta.language}</span>
               )}
               {repoMeta.stars > 0 && (
-                <span class="text-muted-foreground inline-flex items-center gap-1 font-medium">
+                <span class="text-muted-foreground inline-flex items-center gap-1 font-medium tabular-nums">
                   <StarIcon
                     size={11}
                     class="text-brand"
@@ -120,8 +107,8 @@ const extraRepos = recentRepos
                   {repoMeta.stars}
                 </span>
               )}
-              <span>
-                · {t("github.updated")} {formatMonthYear(repoMeta.pushedAt, lang)}
+              <span class="tabular-nums">
+                {t("github.updated")} {formatMonthYear(repoMeta.pushedAt, lang)}
               </span>
             </>
           )}
@@ -160,7 +147,7 @@ const extraRepos = recentRepos
                 </p>
               )}
             </div>
-            <div class="text-muted-foreground/80 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+            <div class="text-muted-foreground/80 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] tabular-nums">
               {repo.language && <span>{repo.language}</span>}
               {repo.stars > 0 && (
                 <span class="inline-flex items-center gap-0.5">

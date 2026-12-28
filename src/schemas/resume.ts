@@ -83,19 +83,18 @@ export const ResumeSchema = z.object({
   work: z.array(WorkSchema).default([]),
   education: z.array(EducationSchema).default([]),
   skills: z.array(SkillSchema).default([]),
-  volunteer: z.array(z.any()).default([]),
-  awards: z.array(z.any()).default([]),
+  volunteer: z.array(z.unknown()).default([]),
+  awards: z.array(z.unknown()).default([]),
   certificates: z.array(CertificateSchema).default([]),
-  publications: z.array(z.any()).default([]),
+  publications: z.array(z.unknown()).default([]),
   languages: z.array(LanguageSchema).default([]),
-  interests: z.array(z.any()).default([]),
-  references: z.array(z.any()).default([]),
+  interests: z.array(z.unknown()).default([]),
+  references: z.array(z.unknown()).default([]),
   projects: z.array(ProjectSchema).default([]),
-  meta: z.record(z.string(), z.any()).optional(),
+  meta: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type Resume = z.infer<typeof ResumeSchema>;
 export type Work = z.infer<typeof WorkSchema>;
 export type Project = z.infer<typeof ProjectSchema>;
-export type Skill = z.infer<typeof SkillSchema>;
 export type Basics = z.infer<typeof BasicsSchema>;
