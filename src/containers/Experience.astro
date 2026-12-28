@@ -59,8 +59,8 @@ const formatDate = (date: string | undefined | null) =>
         {/* Role(s) & Summary */}
         {company.roles.length === 1 ? (
           <div class="flex flex-col gap-1.5">
-            <p class="text-foreground text-sm font-semibold">{company.roles[0].position}</p>
-            <p class="text-muted-foreground text-sm leading-relaxed">{company.roles[0].summary}</p>
+            <p class="text-foreground text-sm font-semibold">{company.roles[0]?.position}</p>
+            <p class="text-muted-foreground text-sm leading-relaxed">{company.roles[0]?.summary}</p>
           </div>
         ) : (
           <div class="border-border flex flex-col gap-3 border-l-2 pl-4">
